@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tra cứu kết quả học tập</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dceeff, #f5f9ff);
+      margin: 0;
+      padding: 20px;
+      color: #26384a;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 35px auto;
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20, 75, 130, 0.15);
+    }
+
+    .header {
+      background: linear-gradient(120deg, #0756a5, #168bd2);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .header h2 {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 21px;
+    }
+
+    .header p {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: #e6f4ff;
+    }
+
+    .content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #174f85;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      max-width: 400px;
+      padding: 14px;
+      border: 2px solid #c8dff5;
+      border-radius: 9px;
+      font-size: 16px;
+      outline: none;
+      margin: 10px 0 15px;
+    }
+
+    input:focus {
+      border-color: #168bd2;
+      box-shadow: 0 0 5px #b5dcfa;
+    }
+
+    button {
+      background: #0875c9;
+      color: white;
+      border: none;
+      padding: 13px 35px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #055b9f;
+    }
+
+    /* Khung kết quả */
+    #ketqua {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .khung-ketqua {
+      border: 2px solid #b9dafa;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f7fbff;
+    }
+
+    .tieude-ketqua {
+      background: #dceeff;
+      color: #0756a5;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      padding: 14px;
+      border-bottom: 1px solid #b9dafa;
+    }
+
+    .noidung-ketqua {
+      padding: 18px;
+    }
+
+    .dong-thongtin {
+      padding: 10px 8px;
+      border-bottom: 1px dashed #c6d9eb;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dong-thongtin:last-child {
+      border-bottom: none;
+    }
+
+    .ten-mon {
+      color: #315675;
+      font-weight: bold;
+    }
+
+    .diem-so {
+      color: #0875c9;
+      font-weight: bold;
+    }
+
+    .loi {
+      color: #c62828;
+      background: #fff0f0;
+      border: 1px solid #ffcaca;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .footer {
+      background: #f1f7fd;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #66829b;
+    }
+
+    @media (max-width: 480px) {
+      .header h2 {
+        font-size: 18px;
+      }
+
+      .content {
+        padding: 18px;
+      }
+    }
+
+/* Căn giữa toàn bộ khu vực kết quả */
+#ketqua {
+  max-width: 520px;
+  margin: 25px auto;
+  text-align: center;
+}
+
+/* Khung kết quả chính */
+.khung-ketqua {
+  border: 3px solid #168bd2;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f4faff;
+  box-shadow: 0 5px 18px rgba(0, 80, 150, 0.15);
+}
+
+/* Tiêu đề kết quả */
+.tieude-ketqua {
+  background: linear-gradient(120deg, #0756a5, #168bd2);
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+  padding: 18px;
+  text-align: center;
+}
+
+/* Phần bên trong khung */
+.noidung-ketqua {
+  padding: 15px;
+}
+
+/* Tiêu đề từng nhóm */
+.tieu-de-nhom {
+  background: #d5ebff;
+  color: #0756a5;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+  margin: 15px 0 10px;
+  border-radius: 9px;
+}
+
+/* Từng dòng thông tin */
+.dong-thongtin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #c8dff5;
+  border-radius: 11px;
+  background: white;
+  text-align: center;
+}
+
+/* Tên thông tin */
+.ten-mon {
+  color: #0756a5;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* Giá trị thông tin */
+.gia-tri {
+  color: #168044;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+/* Các ô điểm */
+.dong-thongtin.diem {
+  background: #eaf5ff;
+  border: 1px solid #a9d3f5;
+}
+
+.dong-thongtin.diem .gia-tri {
+  color: #d35400;
+  background: #fff0dc;
+  padding: 5px 18px;
+  border-radius: 20px;
+  min-width: 55px;
+}
+
+/* Thông tin học sinh */
+.dong-thongtin.thongtin {
+  background: #f0fff5;
+  border-color: #b7e5c6;
+}
+
+.dong-thongtin.thongtin .ten-mon {
+  color: #14733c;
+}
+
+/* Kết quả đánh giá */
+.dong-thongtin.danhgia {
+  background: #fff9e9;
+  border-color: #f0d99b;
+}
+
+.dong-thongtin.danhgia .gia-tri {
+  color: #a66b00;
+}
+
+/* Thông báo lỗi */
+.loi {
+  color: #c62828;
+  background: #fff0f0;
+  border: 1px solid #ffcaca;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h2>
+        TRƯỜNG THCS AN CHÂU<br>
+        TRA CỨU KQ KIỂM TRA GK I<br>
+        NĂM HỌC: 2026-2027
+      </h2>
+      <p>Hệ thống tra cứu kết quả học tập trực tuyến</p>
+    </div>
+
+    <div class="content">
+
+      <div class="label">
+        Nhập Mã tra cứu:
+      </div>
+
+      <input
+        type="text"
+        id="sbd"
+        placeholder="3 số cuối SBD + 3 số cuối ĐDCN của HS"
+        inputmode="numeric"
+        autocomplete="off"
+      >
+
+      <br>
+
+      <button onclick="traCuu()">TRA CỨU KẾT QUẢ</button>
+
+      <div id="ketqua"></div>
+
+    </div>
+
+    <div class="footer">
+      TRƯỜNG THCS AN CHÂU - NĂM HỌC 2026-2027
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
